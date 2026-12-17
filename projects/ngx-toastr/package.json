@@ -19,6 +19,7 @@
     "type": "git",
     "url": "https://github.com/openng-org/ngx-toastr"
   },
+  "schematics": "./schematics/collection.json",
   "exports": {
     "./toastr": {
       "default": "./toastr.css"
