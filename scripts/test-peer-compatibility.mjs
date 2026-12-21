@@ -115,6 +115,7 @@ try {
   );
   await fs.writeFile(path.join(sourcePath, 'main.ts'), main);
   await fs.writeFile(path.join(sourcePath, 'index.html'), indexHtml);
+  await fs.copyFile(path.join(repositoryRoot, '.npmrc'), path.join(consumerPath, '.npmrc'));
 
   await execFileAsync('npm', ['install', '--no-audit', '--no-fund', '--package-lock=false'], {
     cwd: consumerPath,
