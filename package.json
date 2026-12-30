@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "demo:build": "ng build --configuration production --no-progress",
-    "build": "ng-packagr -p projects/ngx-toastr/ng-package.json",
+    "build": "ng-packagr -p projects/ngx-toastr/ng-package.json && tsc -p projects/ngx-toastr/tsconfig.schematics.json",
     "postbuild": "cpy README.md LICENSE dist/ngx-toastr",
     "test": "ng test --watch=false",
     "test:watch": "ng test --watch",
@@ -36,11 +36,13 @@
     "tslib": "^2.8.1"
   },
   "devDependencies": {
+    "@angular-devkit/schematics": "^20.3.0",
     "@angular/build": "^20.3.0",
     "@angular/cli": "^20.3.0",
     "@angular/compiler-cli": "^20.3.0",
     "@commitlint/cli": "^21.2.2",
     "@commitlint/config-conventional": "^21.2.2",
+    "@schematics/angular": "^20.3.0",
     "@types/lodash-es": "^4.17.12",
     "@vitest/coverage-v8": "^3.2.4",
     "@vitest/eslint-plugin": "^1.6.27",

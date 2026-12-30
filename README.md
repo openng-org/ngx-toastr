@@ -37,52 +37,58 @@ Latest version available for each version of Angular:
 
 ## Install
 
-```bash
-npm install @openng/ngx-toastr --save
+```sh
+ng add @openng/ngx-toastr
 ```
+
+This installs the package, adds `provideToastr()` to the root providers of your application
+(standalone or NgModule), and adds the default toast CSS to the `styles` in your `angular.json`.
+If your workspace has more than one application, pass `--project <name>`.
+
+For a different toast design, or to set up by hand, follow [Setup](#setup).
 
 ## Setup
 
-**step 1:** add css
+These are the steps `ng add` does for you.
 
-- copy
-  [toast css](https://github.com/openng-org/ngx-toastr/blob/main/projects/ngx-toastr/src/lib/toastr.css)
-  to your project.
-- If you are using sass you can import the css.
+### Install the package
 
-```scss
-// regular style toast
-@import '@openng/ngx-toastr/toastr';
-
-// bootstrap style toast
-// or import a bootstrap 4 alert styled design (SASS ONLY)
-// should be after your bootstrap imports, it uses bs4 variables, mixins, functions
-@import '@openng/ngx-toastr/toastr-bs4-alert';
-
-// if you'd like to use it without importing all of bootstrap it requires
-@import 'bootstrap/scss/functions';
-@import 'bootstrap/scss/variables';
-@import 'bootstrap/scss/mixins';
-// bootstrap 4
-@import '@openng/ngx-toastr/toastr-bs4-alert';
-// boostrap 5
-@import '@openng/ngx-toastr/toastr-bs5-alert';
+```sh
+npm install @openng/ngx-toastr
 ```
 
-- If you are using angular-cli you can add it to your angular.json
+or
+
+```sh
+yarn add @openng/ngx-toastr
+```
+
+or
+
+```sh
+pnpm add @openng/ngx-toastr
+```
+
+### Register the ToastrService
+
+Add `provideToastr` to your providers, or `ToastrModule` to your root NgModule.
+
+#### Standalone provider
 
 ```ts
-"styles": [
-  "styles.scss",
-  "node_modules/@openng/ngx-toastr/toastr.css"
-]
+import { AppComponent } from './src/app.component';
+import { provideToastr } from '@openng/ngx-toastr';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideToastr(), // Toastr providers
+  ],
+});
 ```
 
-**step 2:** add `ToastrModule` to app `NgModule`, or `provideToastr` to providers.
+#### ToastrModule
 
-- Module based
-
-```typescript
+```ts
 import { ToastrModule } from '@openng/ngx-toastr';
 
 @NgModule({
@@ -95,17 +101,69 @@ import { ToastrModule } from '@openng/ngx-toastr';
 class MainModule {}
 ```
 
-- Standalone
+### Add styles
 
-```typescript
-import { AppComponent } from './src/app.component';
-import { provideToastr } from '@openng/ngx-toastr';
+For the default toast design, add the packaged CSS to the `styles` in your `angular.json`:
 
-bootstrapApplication(AppComponent, {
+```json
+"styles": [
+  "src/styles.scss",
+  "node_modules/@openng/ngx-toastr/toastr.css"
+]
+```
+
+Alternatively, import it from your Sass:
+
+```scss
+@import '@openng/ngx-toastr/toastr';
+```
+
+Or copy the
+[toast CSS](https://github.com/openng-org/ngx-toastr/blob/main/projects/ngx-toastr/src/lib/toastr.css)
+into your project.
+
+For any other design, use it in place of the default CSS.
+If you ran `ng add`, remove the `toastr.css` entry it added to `angular.json`.
+
+The legacy toast design is available in `toastr-old.css`.
+
+The Bootstrap alert design is Sass only.
+Import it after Bootstrap's functions, variables, and mixins:
+
+```scss
+// Skip these if you already import all of Bootstrap.
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/mixins';
+
+// Bootstrap 5
+@import '@openng/ngx-toastr/toastr-bs5-alert';
+// Bootstrap 4
+@import '@openng/ngx-toastr/toastr-bs4-alert';
+```
+
+Or skip the packaged stylesheets and style toasts with your own CSS.
+For example, if you use **daisyUI**:
+
+```ts
+import { ApplicationConfig } from '@angular/core';
+import { provideToastr, ToastNoAnimation } from '@openng/ngx-toastr';
+
+export const appConfig: ApplicationConfig = {
   providers: [
-    provideToastr(), // Toastr providers
-  ]
-});
+    provideToastr({
+      toastComponent: ToastNoAnimation,
+      positionClass: 'toast',
+      toastClass: 'alert',
+      iconClasses: {
+        error: 'alert-error',
+        info: 'alert-info',
+        success: 'alert-success',
+        warning: 'alert-warning',
+      },
+    }),
+  ],
+};
 ```
 
 ## Use

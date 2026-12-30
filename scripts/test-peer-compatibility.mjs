@@ -1,4 +1,5 @@
 // @ts-check
+import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import * as fs from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -89,7 +90,6 @@ const tsconfigJson = {
 
 const main = `import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideToastr } from '@openng/ngx-toastr';
 
 @Component({
   selector: 'app-root',
@@ -99,11 +99,18 @@ import { provideToastr } from '@openng/ngx-toastr';
 class AppComponent {}
 
 bootstrapApplication(AppComponent, {
-  providers: [provideToastr()],
+  providers: [],
 });
 `;
 
-const indexHtml = '<app-root></app-root>';
+const indexHtml = `<!doctype html>
+<html>
+  <head></head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>
+`;
 
 try {
   await fs.mkdir(sourcePath);
@@ -120,10 +127,20 @@ try {
     cwd: consumerPath,
     env: commandEnvironment,
   });
+  await execFileAsync('npx', ['ng', 'add', '@openng/ngx-toastr'], {
+    cwd: consumerPath,
+    env: commandEnvironment,
+  });
   await execFileAsync('npm', ['run', 'build'], {
     cwd: consumerPath,
     env: commandEnvironment,
   });
+
+  assert.match(await fs.readFile(path.join(sourcePath, 'main.ts'), 'utf8'), /provideToastr\(\)/);
+  assert.match(
+    await fs.readFile(path.join(consumerPath, 'dist', 'browser', 'styles.css'), 'utf8'),
+    /\.toast-container/,
+  );
 } finally {
   await fs.rm(consumerPath, { recursive: true, force: true });
 }

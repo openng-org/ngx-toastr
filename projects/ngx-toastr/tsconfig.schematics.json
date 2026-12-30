@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "schematics",
+    "outDir": "../../dist/ngx-toastr/schematics",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "importHelpers": false,
+    "types": []
+  },
+  "include": [
+    "schematics/**/*.ts"
+  ]
+}
